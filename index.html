@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>운전 연수 게임</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+      #hud {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 10px 24px;
+        border-radius: 12px;
+        background: rgb(15 18 22 / 80%);
+        color: #fff;
+        font-family: 'Malgun Gothic', sans-serif;
+        font-size: 20px;
+      }
+      #speed {
+        display: inline-block;
+        min-width: 2ch;
+        text-align: right;
+        font-size: 48px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      #gear {
+        padding: 4px 12px;
+        border-radius: 6px;
+        background: #2e7d4f;
+        font-weight: 700;
+      }
+      #gear.reverse {
+        background: #c2541b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hud">
+      <div><span id="speed">0</span> km/h</div>
+      <div id="gear">전진</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
