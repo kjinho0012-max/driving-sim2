@@ -6,7 +6,7 @@ const HELD_KEYS = {
   ArrowRight: 'right',
 };
 
-export function createInput({ onToggleGear }) {
+export function createInput({ onToggleGear, onSelectCourse }) {
   const held = { accelerate: false, brake: false, left: false, right: false };
 
   window.addEventListener('keydown', (event) => {
@@ -16,6 +16,8 @@ export function createInput({ onToggleGear }) {
       event.preventDefault();
     } else if (event.code === 'KeyR' && !event.repeat && !event.ctrlKey && !event.metaKey) {
       onToggleGear();
+    } else if (/^[1-5]$/.test(event.key) && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      onSelectCourse(Number(event.key) - 1);
     }
   });
 

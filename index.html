@@ -28,6 +28,37 @@
         font-family: 'Malgun Gothic', sans-serif;
         font-size: 20px;
       }
+      #info {
+        position: fixed;
+        left: 16px;
+        top: 16px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: rgb(15 18 22 / 80%);
+        color: #fff;
+        font: 16px 'Malgun Gothic', sans-serif;
+      }
+      #info small {
+        display: block;
+        margin-top: 2px;
+        font-size: 14px;
+        color: #c3cad3;
+      }
+      #guide {
+        position: fixed;
+        left: 50%;
+        top: calc(min(6vw, 10.7vh) + 36px); /* 백미러 바로 아래 */
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: 60vw;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background: rgb(15 18 22 / 80%);
+        color: #fff;
+        font: 700 22px 'Malgun Gothic', sans-serif;
+        text-align: center;
+        word-break: keep-all;
+      }
       #speed {
         display: inline-block;
         min-width: 2ch;
@@ -48,6 +79,8 @@
     </style>
   </head>
   <body>
+    <div id="info"><span id="course"></span><small>숫자 키 1~5: 코스 선택</small></div>
+    <div id="guide" role="status"></div>
     <div id="hud">
       <div><span id="speed">0</span> km/h</div>
       <div id="gear">전진</div>

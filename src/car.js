@@ -9,6 +9,10 @@ const BRAKING = FIFTY / CAR.brake50To0Seconds;
 const COASTING = FIFTY / CAR.coast50To0Seconds;
 const MAX_STEER = (CAR.maxSteerDegrees * Math.PI) / 180;
 
+// 차의 위치(뒷바퀴 축)에서 앞 범퍼, 뒤 범퍼까지의 거리
+export const TO_FRONT = (CAR.wheelBase + CAR.length) / 2;
+export const TO_REAR = (CAR.length - CAR.wheelBase) / 2;
+
 /**
  * x, z: 뒷바퀴 축 가운데의 위치
  * heading: 차가 바라보는 방향(라디안). 0이면 -z 방향, 커질수록 오른쪽

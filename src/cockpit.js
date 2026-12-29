@@ -1,9 +1,11 @@
 // 운전석에서 보이는 차 안쪽 모습. 기본 도형만으로 만든다.
 import * as THREE from 'three';
+import { TO_FRONT, TO_REAR } from './car.js';
 import { CAMERA, CAR } from './config.js';
+import { BODY_LAYER, COCKPIT_LAYER } from './mirrors.js';
 
 const DASH_Z = -2.05; // 계기판 위치. 뒷바퀴 축이 0이고 앞쪽이 -z
-const FRONT_Z = -(CAR.wheelBase + CAR.length) / 2; // 앞 범퍼 위치
+const FRONT_Z = -TO_FRONT; // 앞 범퍼 위치
 const WHEEL_TURN = (110 * Math.PI) / 180; // 핸들을 끝까지 꺾었을 때 화면에서 돌아가는 각도
 
 function box(width, height, depth, material, x, y, z) {
@@ -47,6 +49,12 @@ export function createCockpit() {
 
   const { tilted, spinner } = createSteeringWheel();
   group.add(tilted);
+  group.traverse((part) => part.layers.set(COCKPIT_LAYER));
+
+  // 사이드 미러 안쪽에 보이는 차 옆면
+  const body = box(CAR.width, 0.9, TO_REAR - DASH_Z, paint, 0, 0.75, (TO_REAR + DASH_Z) / 2);
+  body.layers.set(BODY_LAYER);
+  group.add(body);
 
   function update(car) {
     group.position.set(car.x, 0, car.z);
