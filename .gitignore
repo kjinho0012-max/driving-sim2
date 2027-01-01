@@ -1,6 +1,0 @@
-node_modules/
-dist/
-.omc/
-.env
-.env.*
-*.log
